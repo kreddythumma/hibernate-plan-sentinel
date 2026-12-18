@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#111c36"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" rx="16" fill="url(#bgGrad)"/>
+  <circle cx="1040" cy="40" r="140" fill="#38bdf8" fill-opacity="0.08"/>
+  <circle cx="1120" cy="200" r="110" fill="#f472b6" fill-opacity="0.08"/>
+  <rect x="48" y="42" width="160" height="26" rx="13" fill="#1e293b" stroke="#334155"/>
+  <text x="128" y="59" text-anchor="middle" fill="#38bdf8"
+      font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12"
+      font-weight="600">JPA / SQL PLAN GATE</text>
+  <text x="48" y="122" fill="url(#titleGrad)"
+      font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="48"
+      font-weight="800" letter-spacing="-0.5">hibernate-plan-sentinel</text>
+  <text x="48" y="160" fill="#cbd5e1"
+      font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"
+      font-size="18">Cardinality-aware Hibernate N+1, EXPLAIN QUERY PLAN, and composite-index DDL
+      auditing</text>
+  <rect x="48" y="182" width="420" height="3" rx="1.5" fill="url(#accentLine)"/>
+  <text x="48" y="210" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
+      font-size="13">N=5 unit fixture: 6 queries (PASS)  |  N=2,000 prod-like: 433 queries, 6.9M
+      rows scanned (FAIL)</text>
+  <g transform="translate(880, 44)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
+      font-size="12">
+    <rect x="0" y="0" width="272" height="152" rx="12" fill="#0f172a" stroke="#334155"
+        stroke-width="1.2"/>
+    <text x="16" y="26" fill="#94a3b8">EXPLAIN QUERY PLAN</text>
+    <line x1="16" y1="36" x2="256" y2="36" stroke="#1e293b"/>
+    <text x="16" y="60" fill="#f87171">x SCAN ledger_entries (16,000)</text>
+    <text x="16" y="84" fill="#fbbf24">! N+1 burst: 433 SQL stmts</text>
+    <text x="16" y="108" fill="#34d399">+ SEARCH idx_ledger_acct_stat</text>
+    <text x="16" y="132" fill="#38bdf8">+ JOIN FETCH: 1 SQL stmt</text>
+  </g>
+</svg>

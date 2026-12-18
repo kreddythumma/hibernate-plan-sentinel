@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+        orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="420" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="36" y="38" fill="#0f172a" font-family="system-ui,-apple-system,Segoe UI,sans-serif"
+      font-size="18" font-weight="700">hibernate-plan-sentinel Architecture (Offline Deterministic
+      Mirror + Optional PG Adapter)</text>
+
+  <!-- Column 1: Inputs -->
+  <rect x="36" y="66" width="220" height="92" rx="10" fill="#eff6ff" stroke="#3b82f6"
+      stroke-width="1.5"/>
+  <text x="52" y="92" fill="#1e3a8a" font-family="system-ui,sans-serif" font-size="14"
+      font-weight="700">JPA &amp; SQL Contracts</text>
+  <text x="52" y="114" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">AccountRepository.java</text>
+  <text x="52" y="132" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">01_banking_entities.sql</text>
+  <text x="52" y="148" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">02_composite_indexes.sql</text>
+
+  <rect x="36" y="182" width="220" height="84" rx="10" fill="#fefce8" stroke="#ca8a04"
+      stroke-width="1.5"/>
+  <text x="52" y="208" fill="#713f12" font-family="system-ui,sans-serif" font-size="14"
+      font-weight="700">Policy Configuration</text>
+  <text x="52" y="230" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">config/policy.json</text>
+  <text x="52" y="248" fill="#334155" font-family="ui-monospace,monospace" font-size="11">N=5 vs
+      N=2,000, min_rows=100</text>
+
+  <rect x="36" y="290" width="220" height="92" rx="10" fill="#f1f5f9" stroke="#64748b"
+      stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="52" y="316" fill="#0f172a" font-family="system-ui,sans-serif" font-size="14"
+      font-weight="700">Optional PG Adapter</text>
+  <text x="52" y="338" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">pg_adapter.py (psycopg)</text>
+  <text x="52" y="356" fill="#334155" font-family="ui-monospace,monospace" font-size="11">Validate
+      BEFORE import</text>
+  <text x="52" y="372" fill="#334155" font-family="ui-monospace,monospace" font-size="11">EXPLAIN
+      (FORMAT JSON)</text>
+
+  <!-- Column 2: Deterministic Seeder & Profiler -->
+  <rect x="312" y="66" width="248" height="132" rx="10" fill="#ecfdf5" stroke="#10b981"
+      stroke-width="1.5"/>
+  <text x="328" y="92" fill="#065f46" font-family="system-ui,sans-serif" font-size="14"
+      font-weight="700">Deterministic SQLite Seeder</text>
+  <text x="328" y="114" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">schema.py (seed=20260417)</text>
+  <text x="328" y="134" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Account
+      -&gt; LedgerEntry -&gt; Counterparty</text>
+  <text x="328" y="154" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Modes:
+      none / single / composite</text>
+  <text x="328" y="174" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Runs
+      ANALYZE for planner stats</text>
+
+  <rect x="312" y="226" width="248" height="156" rx="10" fill="#f5f3ff" stroke="#7c3aed"
+      stroke-width="1.5"/>
+  <text x="328" y="252" fill="#4c1d95" font-family="system-ui,sans-serif" font-size="14"
+      font-weight="700">DDL &amp; Prefix Auditor</text>
+  <text x="328" y="274" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">sql_audit.py</text>
+  <text x="328" y="296" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Parses PG
+      / Oracle / SQLite DDL</text>
+  <text x="328" y="316" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Extracts
+      WHERE + JOIN ON keys</text>
+  <text x="328" y="336" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Flags
+      non-leading &amp; wrapped cols</text>
+  <text x="328" y="356" fill="#334155" font-family="system-ui,sans-serif"
+      font-size="12">Sibling-index aware evaluation</text>
+
+  <!-- Column 3: Profiler Engine -->
+  <rect x="616" y="66" width="230" height="196" rx="10" fill="#fff1f2" stroke="#e11d48"
+      stroke-width="1.5"/>
+  <text x="632" y="92" fill="#881337" font-family="system-ui,sans-serif" font-size="14"
+      font-weight="700">Plan &amp; N+1 Profiler</text>
+  <text x="632" y="114" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">profiler.py</text>
+  <text x="632" y="138" fill="#334155" font-family="system-ui,sans-serif" font-size="12">1. Trace
+      callback stmt counter</text>
+  <text x="632" y="160" fill="#334155" font-family="system-ui,sans-serif" font-size="12">2.
+      EXPLAIN QUERY PLAN parser</text>
+  <text x="632" y="182" fill="#334155" font-family="system-ui,sans-serif" font-size="12">3. Alias
+      -&gt; table resolution</text>
+  <text x="632" y="204" fill="#334155" font-family="system-ui,sans-serif" font-size="12">4.
+      Covering-index distinction</text>
+  <text x="632" y="226" fill="#334155" font-family="system-ui,sans-serif" font-size="12">5.
+      Tiny-table scan suppression</text>
+  <text x="632" y="248" fill="#334155" font-family="system-ui,sans-serif" font-size="12">6.
+      Index-seek row estimation</text>
+
+  <!-- Column 4: Outputs & Gates -->
+  <rect x="896" y="66" width="188" height="146" rx="10" fill="#f0f9ff" stroke="#0284c7"
+      stroke-width="1.5"/>
+  <text x="912" y="92" fill="#0c4a6e" font-family="system-ui,sans-serif" font-size="14"
+      font-weight="700">CLI &amp; CI Gate</text>
+  <text x="912" y="114" fill="#334155" font-family="ui-monospace,monospace" font-size="11">cli.py
+      / verify.sh</text>
+  <text x="912" y="136" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Exit 0:
+      PASS</text>
+  <text x="912" y="156" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Exit 2:
+      Policy FAIL</text>
+  <text x="912" y="176" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Exit 3:
+      Input Error</text>
+  <text x="912" y="196" fill="#334155" font-family="system-ui,sans-serif" font-size="12">GitHub
+      Actions 3.11-3.13</text>
+
+  <rect x="896" y="236" width="188" height="146" rx="10" fill="#f0fdf4" stroke="#16a34a"
+      stroke-width="1.5"/>
+  <text x="912" y="262" fill="#14532d" font-family="system-ui,sans-serif" font-size="14"
+      font-weight="700">Receipts &amp; Pages</text>
+  <text x="912" y="284" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">docs/experiments/*.json</text>
+  <text x="912" y="304" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">docs/metrics.json</text>
+  <text x="912" y="324" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">check_numbers.py</text>
+  <text x="912" y="344" fill="#334155" font-family="ui-monospace,monospace"
+      font-size="11">docs/index.html</text>
+  <text x="912" y="364" fill="#334155" font-family="system-ui,sans-serif" font-size="12">Zero-CDN
+      Explorer</text>
+
+  <!-- Arrows -->
+  <line x1="256" y1="112" x2="310" y2="112" stroke="#475569" stroke-width="1.8"
+      marker-end="url(#arrow)"/>
+  <line x1="256" y1="138" x2="310" y2="270" stroke="#475569" stroke-width="1.5"
+      marker-end="url(#arrow)"/>
+  <line x1="256" y1="224" x2="310" y2="162" stroke="#475569" stroke-width="1.5"
+      marker-end="url(#arrow)"/>
+  <line x1="560" y1="132" x2="614" y2="132" stroke="#475569" stroke-width="1.8"
+      marker-end="url(#arrow)"/>
+  <line x1="560" y1="286" x2="614" y2="218" stroke="#475569" stroke-width="1.8"
+      marker-end="url(#arrow)"/>
+  <line x1="846" y1="138" x2="894" y2="138" stroke="#475569" stroke-width="1.8"
+      marker-end="url(#arrow)"/>
+  <line x1="846" y1="220" x2="894" y2="294" stroke="#475569" stroke-width="1.8"
+      marker-end="url(#arrow)"/>
+  <line x1="256" y1="336" x2="894" y2="336" stroke="#94a3b8" stroke-width="1.4"
+      stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+</svg>

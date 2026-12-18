@@ -1,0 +1,34 @@
+{
+  "note": "Replay of real captured stdout paced by measured wall time.",
+  "fps": 10,
+  "segments": [
+    {
+      "label": "1. Compare N=5 unit fixture vs N=2,000 prod-like (composite indexed)",
+      "command": "$ python3 -m hibernate_plan_sentinel compare --unit-accounts 5 --prod-accounts 2000",
+      "exit_code": 0,
+      "wall_time_sec": 0.2029,
+      "stdout_lines": 8
+    },
+    {
+      "label": "2. Compare unindexed cardinality cliff (6.9M rows scanned)",
+      "command": "$ python3 -m hibernate_plan_sentinel compare --unit-accounts 5 --prod-accounts 2000 --index-mode none --fail-on-violation",
+      "exit_code": 2,
+      "wall_time_sec": 0.3853,
+      "stdout_lines": 8
+    },
+    {
+      "label": "3. Audit composite-index leftmost-prefix violation on ledger_entries",
+      "command": "$ python3 -m hibernate_plan_sentinel audit-ddl --sql \"SELECT entry_id FROM ledger_entries WHERE status = 'POSTED' AND posted_at >= '2026-08-01'\"",
+      "exit_code": 2,
+      "wall_time_sec": 0.0623,
+      "stdout_lines": 2
+    },
+    {
+      "label": "4. Verify tiny lookup table suppression (currency_codes: 12 rows)",
+      "command": "$ python3 -m hibernate_plan_sentinel audit-query --accounts 2000 --sql \"SELECT currency_code, currency_name FROM currency_codes\"",
+      "exit_code": 0,
+      "wall_time_sec": 0.1917,
+      "stdout_lines": 2
+    }
+  ]
+}
