@@ -137,7 +137,7 @@ def check_readme_badges() -> list[str]:
         if placeholder in text:
             errors.append(f"Placeholder '{placeholder}' found in README.md")
     for match in re.finditer(r"github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", text):
-        slug = match.group(1).rstrip("/).\"'")
+        slug = match.group(1).rstrip("/).\"'").removesuffix(".git")
         if "hibernate-plan-sentinel" in slug.lower() and slug != EXPECTED_SLUG:
             errors.append(
                 f"Repo slug case mismatch in README.md: '{slug}' != '{EXPECTED_SLUG}'"
