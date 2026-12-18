@@ -1,0 +1,178 @@
+{
+  "metrics": {
+    "tests_total": 133,
+    "coverage_line_pct": 99.12,
+    "unit_accounts": 5,
+    "prod_accounts": 2000,
+    "unit_lazy_statements": 6,
+    "prod_lazy_statements": 433,
+    "prod_join_fetch_statements": 1,
+    "prod_statement_amplification_ratio": 433.0,
+    "unit_unindexed_rows_scanned": 115,
+    "prod_unindexed_rows_scanned": 6916592,
+    "unindexed_scan_amplification_ratio": 60144.3,
+    "accounts_unindexed_rows_scanned": 2000,
+    "accounts_single_index_rows_scanned": 1600,
+    "accounts_composite_index_rows_scanned": 368,
+    "accounts_composite_vs_unindexed_reduction_pct": 81.6,
+    "accounts_composite_vs_single_reduction_pct": 77.0,
+    "ledger_unindexed_rows_scanned": 16000,
+    "ledger_composite_index_rows_scanned": 3,
+    "ledger_composite_vs_unindexed_reduction_pct": 99.98,
+    "lookup_query_count": 12,
+    "threshold_zero_false_positives": 12,
+    "threshold_zero_precision_pct": 40.0,
+    "threshold_100_false_positives": 0,
+    "threshold_100_precision_pct": 100.0,
+    "threshold_500_recall_pct": 75.0,
+    "clean_corpus_size": 40,
+    "measured_false_positives": 0,
+    "resolution_floor_pct": 2.5,
+    "rule_of_three_95ci_upper_pct": 7.5,
+    "precision_at_1pct_prevalence_pct": 28.8,
+    "precision_at_2pct_prevalence_pct": 44.9,
+    "precision_at_5pct_prevalence_pct": 67.8,
+    "required_clean_queries_for_90pct_precision_at_2pct_prevalence": 441
+  },
+  "anchors": {
+    "tests_total": [
+      "{} tests",
+      "{} property-named tests"
+    ],
+    "coverage_line_pct": [
+      "{}% line coverage",
+      "{}% AST line coverage"
+    ],
+    "unit_accounts": [
+      "N={} unit",
+      "N={} accounts"
+    ],
+    "prod_accounts": [
+      "N={} prod",
+      "N={} accounts",
+      "at {} accounts"
+    ],
+    "unit_lazy_statements": [
+      "{} SQL statements",
+      "emits {} statements"
+    ],
+    "prod_lazy_statements": [
+      "{} SQL statements",
+      "emits {} SQL statements"
+    ],
+    "prod_join_fetch_statements": [
+      "{} SQL statement",
+      "to {} statement"
+    ],
+    "prod_statement_amplification_ratio": [
+      "{}x statement amplification",
+      "{}x amplification"
+    ],
+    "unit_unindexed_rows_scanned": [
+      "{} rows scanned",
+      "scans {} rows"
+    ],
+    "prod_unindexed_rows_scanned": [
+      "{} rows scanned",
+      "scans {} rows"
+    ],
+    "unindexed_scan_amplification_ratio": [
+      "{}x scan amplification"
+    ],
+    "accounts_unindexed_rows_scanned": [
+      "{} rows scanned",
+      "from {} rows"
+    ],
+    "accounts_single_index_rows_scanned": [
+      "{} rows scanned",
+      "to {} rows"
+    ],
+    "accounts_composite_index_rows_scanned": [
+      "{} rows scanned",
+      "to {} rows"
+    ],
+    "accounts_composite_vs_unindexed_reduction_pct": [
+      "{}% reduction vs unindexed",
+      "{}% fewer"
+    ],
+    "accounts_composite_vs_single_reduction_pct": [
+      "{}% reduction vs single"
+    ],
+    "ledger_unindexed_rows_scanned": [
+      "{} rows scanned",
+      "from {} rows"
+    ],
+    "ledger_composite_index_rows_scanned": [
+      "{} rows scanned",
+      "to {} rows"
+    ],
+    "ledger_composite_vs_unindexed_reduction_pct": [
+      "{}% reduction"
+    ],
+    "lookup_query_count": [
+      "{} tiny lookup",
+      "{} lookup queries"
+    ],
+    "threshold_zero_false_positives": [
+      "{} false positives",
+      "{}/12"
+    ],
+    "threshold_zero_precision_pct": [
+      "{}% precision",
+      "precision to {}%"
+    ],
+    "threshold_100_false_positives": [
+      "{} false positives",
+      "{} lookup false positives"
+    ],
+    "threshold_100_precision_pct": [
+      "{}% precision"
+    ],
+    "threshold_500_recall_pct": [
+      "{}% recall",
+      "recall to {}%"
+    ],
+    "clean_corpus_size": [
+      "{} clean banking queries",
+      "{} clean queries",
+      "1/{}"
+    ],
+    "measured_false_positives": [
+      "{} false positives across 40"
+    ],
+    "resolution_floor_pct": [
+      "{}% resolution floor",
+      "floor of {}%"
+    ],
+    "rule_of_three_95ci_upper_pct": [
+      "{}% upper bound",
+      "95% upper bound of {}%"
+    ],
+    "precision_at_1pct_prevalence_pct": [
+      "{}% precision at 1%",
+      "only {}%"
+    ],
+    "precision_at_2pct_prevalence_pct": [
+      "{}% precision at 2%",
+      "{}% at 2%"
+    ],
+    "precision_at_5pct_prevalence_pct": [
+      "{}% precision at 5%",
+      "{}% at 5%"
+    ],
+    "required_clean_queries_for_90pct_precision_at_2pct_prevalence": [
+      "{} clean queries",
+      "requires {} clean"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/adr/ADR-001-ci-query-multiplicity-and-plan-gating.md",
+    "docs/adr/ADR-002-deterministic-sqlite-mirror-over-docker-db.md",
+    "docs/adr/ADR-003-composite-index-leftmost-prefix-and-selectivity.md",
+    "docs/adr/ADR-004-false-positive-boundary-on-tiny-lookup-tables.md",
+    "docs/adr/ADR-005-measurement-boundary-sqlite-vs-cbo-stats.md"
+  ],
+  "note": "Every value here is produced by running the test suite and the four experiments."
+}
