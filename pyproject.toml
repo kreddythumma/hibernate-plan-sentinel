@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hibernate-plan-sentinel"
+version = "1.0.0"
+description = "Cardinality-aware Hibernate N+1 and SQL execution-plan gate for banking JPA graphs."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Keerthi Reddy Thumma", email = "kthumma@mycvcareer.com"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+postgres = ["psycopg>=3.1"]
+dev = ["PyYAML>=6.0", "matplotlib>=3.7", "Pillow>=10.0"]
+
+[project.scripts]
+hibernate-plan-sentinel = "hibernate_plan_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

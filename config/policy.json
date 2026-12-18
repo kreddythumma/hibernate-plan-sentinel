@@ -1,0 +1,30 @@
+{
+  "policy_version": "1.0",
+  "seed": 20260417,
+  "unit_cardinality": {
+    "accounts": 5,
+    "entries_per_account": 4,
+    "counterparties": 12
+  },
+  "prod_cardinality": {
+    "accounts": 2000,
+    "entries_per_account": 8,
+    "counterparties": 150
+  },
+  "thresholds": {
+    "max_queries_per_operation": 10,
+    "max_n_plus_one_multiplier": 2.0,
+    "min_table_rows_for_scan_flag": 100,
+    "max_row_scan_ratio": 0.25,
+    "flag_covering_index_scans": false
+  },
+  "lookup_tables": [
+    "currency_codes",
+    "branch_tiers",
+    "fee_schedules"
+  ],
+  "notes": {
+    "min_table_rows_for_scan_flag": "Tiny lookup tables below 100 rows fit on a single B-tree page; flagging SCAN on them creates false positives.",
+    "flag_covering_index_scans": "SQLite reports SCAN ... USING COVERING INDEX for full index-only scans; treat differently from heap table scans."
+  }
+}
