@@ -120,10 +120,21 @@ def extract_query_tables(sql: str) -> dict[str, str]:
     return alias_map
 
 
+_JOIN_ON_COL_RE = re.compile(
+    r"\bON\s+([^\n;]+?)(?=\b(?:JOIN|LEFT|INNER|RIGHT|OUTER|WHERE|GROUP|ORDER|LIMIT)\b|$)",
+    re.IGNORECASE,
+)
+
+
 def extract_where_predicates(
     sql: str,
 ) -> tuple[dict[str, tuple[str, ...]], dict[str, tuple[str, ...]], dict[str, set[str]]]:
-    """Extract sargable columns, non-sargable wrapped columns, and equality columns per table."""
+    """Extract sargable columns, non-sargable wrapped columns, and equality columns per table.
+
+    Also includes equi-join keys bound in JOIN ... ON clauses so joined child
+    tables (e.g. ON e.account_id = a.account_id) are recognized as supplying
+    the composite index leading column.
+    """
     alias_map = extract_query_tables(sql)
     tables = sorted(set(alias_map.values()))
     where_clause = _extract_where_clause(sql)
@@ -137,8 +148,6 @@ def extract_where_predicates(
             if col not in non_sargable[t]:
                 non_sargable[t].append(col)
 
-    # Strip function-wrapped expressions before scanning plain predicates so
-    # LOWER(status) = 'active' is not misread as sargable.
     stripped = _FUNC_WRAP_RE.sub("__WRAPPED__(", where_clause)
 
     predicates: dict[str, list[str]] = {t: [] for t in tables}
@@ -161,6 +170,18 @@ def extract_where_predicates(
             if op in ("=", "IN"):
                 eq_cols[t].add(col)
 
+    for on_match in _JOIN_ON_COL_RE.finditer(sql):
+        on_body = on_match.group(1)
+        for col_match in re.finditer(
+            r"\b(?P<alias>[A-Za-z_][A-Za-z0-9_]*)\.(?P<col>[A-Za-z_][A-Za-z0-9_]*)\b",
+            on_body,
+        ):
+            target = alias_map.get(col_match.group("alias").lower())
+            col = col_match.group("col").lower()
+            if target and col not in predicates[target]:
+                predicates[target].append(col)
+                eq_cols[target].add(col)
+
     return (
         {t: tuple(cols) for t, cols in predicates.items() if cols},
         {t: tuple(cols) for t, cols in non_sargable.items() if cols},
@@ -172,12 +193,17 @@ def audit_leftmost_prefix(
     sql: str,
     indexes: tuple[IndexDefinition, ...],
 ) -> tuple[LeftmostPrefixFinding, ...]:
-    """Evaluate a query's WHERE predicates against composite index definitions."""
+    """Evaluate a query's WHERE predicates against composite index definitions.
+
+    When a table defines multiple composite indexes and at least one index on
+    that table has a usable leading prefix (status == 'OK'), sibling indexes
+    on the same table are not flagged as violations.
+    """
     alias_map = extract_query_tables(sql)
     queried_tables = set(alias_map.values())
     pred_map, wrapped_map, eq_map = extract_where_predicates(sql)
 
-    findings: list[LeftmostPrefixFinding] = []
+    raw_findings: list[LeftmostPrefixFinding] = []
     for idx in indexes:
         if idx.table not in queried_tables or len(idx.columns) < 2:
             continue
@@ -188,14 +214,13 @@ def audit_leftmost_prefix(
         if not preds and not wrapped:
             continue
 
-        # Only audit this composite index if the query touches at least one of its columns.
         touched = set(preds) | set(wrapped)
         if not (touched & set(idx.columns)):
             continue
 
         leading = idx.columns[0]
         if leading in wrapped and leading not in preds:
-            findings.append(
+            raw_findings.append(
                 LeftmostPrefixFinding(
                     index_name=idx.name,
                     table=idx.table,
@@ -213,7 +238,7 @@ def audit_leftmost_prefix(
             continue
 
         if leading not in preds:
-            findings.append(
+            raw_findings.append(
                 LeftmostPrefixFinding(
                     index_name=idx.name,
                     table=idx.table,
@@ -230,7 +255,6 @@ def audit_leftmost_prefix(
             )
             continue
 
-        # Count contiguous usable prefix (stop after first range predicate).
         usable = 0
         for col in idx.columns:
             if col in preds:
@@ -240,8 +264,7 @@ def audit_leftmost_prefix(
             else:
                 break
 
-        status = "OK" if usable >= 1 else "VIOLATION"
-        findings.append(
+        raw_findings.append(
             LeftmostPrefixFinding(
                 index_name=idx.name,
                 table=idx.table,
@@ -249,11 +272,30 @@ def audit_leftmost_prefix(
                 predicate_columns=preds,
                 non_sargable_columns=wrapped,
                 usable_prefix_length=usable,
-                status=status,
+                status="OK",
                 reason=(
                     f"Usable leftmost prefix length {usable}/{len(idx.columns)} on {idx.name}."
                 ),
             )
         )
 
-    return tuple(findings)
+    tables_with_ok = {f.table for f in raw_findings if f.status == "OK"}
+    final: list[LeftmostPrefixFinding] = []
+    for f in raw_findings:
+        if f.status == "VIOLATION" and f.table in tables_with_ok:
+            final.append(
+                LeftmostPrefixFinding(
+                    index_name=f.index_name,
+                    table=f.table,
+                    index_columns=f.index_columns,
+                    predicate_columns=f.predicate_columns,
+                    non_sargable_columns=f.non_sargable_columns,
+                    usable_prefix_length=0,
+                    status="NOT_USED",
+                    reason=f"Sibling composite index on '{f.table}' already satisfies query.",
+                )
+            )
+        else:
+            final.append(f)
+
+    return tuple(final)

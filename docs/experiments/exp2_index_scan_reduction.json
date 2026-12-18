@@ -1,0 +1,74 @@
+{
+  "experiment": "exp2_index_scan_reduction",
+  "seed": 20260417,
+  "modes": {
+    "none": {
+      "accounts_rows_scanned": 2000,
+      "accounts_rows_returned": 368,
+      "accounts_access": [
+        "FULL_TABLE_SCAN"
+      ],
+      "accounts_passed": false,
+      "ledger_rows_scanned": 16000,
+      "ledger_rows_returned": 3,
+      "ledger_access": [
+        "FULL_TABLE_SCAN"
+      ],
+      "ledger_passed": false,
+      "non_leading_rows_scanned": 16000,
+      "non_leading_passed": false,
+      "non_leading_violations": [
+        "FULL_TABLE_SCAN on 'ledger_entries' (16000 rows >= threshold 100)"
+      ]
+    },
+    "single": {
+      "accounts_rows_scanned": 1600,
+      "accounts_rows_returned": 368,
+      "accounts_access": [
+        "INDEX_SEEK"
+      ],
+      "accounts_passed": true,
+      "ledger_rows_scanned": 8,
+      "ledger_rows_returned": 3,
+      "ledger_access": [
+        "INDEX_SEEK"
+      ],
+      "ledger_passed": true,
+      "non_leading_rows_scanned": 16000,
+      "non_leading_passed": false,
+      "non_leading_violations": [
+        "FULL_TABLE_SCAN on 'ledger_entries' (16000 rows >= threshold 100)"
+      ]
+    },
+    "composite": {
+      "accounts_rows_scanned": 368,
+      "accounts_rows_returned": 368,
+      "accounts_access": [
+        "INDEX_SEEK"
+      ],
+      "accounts_passed": true,
+      "ledger_rows_scanned": 3,
+      "ledger_rows_returned": 3,
+      "ledger_access": [
+        "INDEX_SEEK"
+      ],
+      "ledger_passed": true,
+      "non_leading_rows_scanned": 7598,
+      "non_leading_passed": false,
+      "non_leading_violations": [
+        "LEFTMOST_PREFIX_VIOLATION: Query filters ['status', 'posted_at'] on ledger_entries without leading column 'account_id' of composite index idx_ledger_account_status_posted.",
+        "LEFTMOST_PREFIX_VIOLATION: Query filters ['status', 'posted_at'] on ledger_entries without leading column 'counterparty_id' of composite index idx_ledger_counterparty_posted."
+      ]
+    }
+  },
+  "accounts_unindexed_rows_scanned": 2000,
+  "accounts_single_index_rows_scanned": 1600,
+  "accounts_composite_index_rows_scanned": 368,
+  "accounts_composite_vs_unindexed_reduction_pct": 81.6,
+  "accounts_composite_vs_single_reduction_pct": 77.0,
+  "ledger_unindexed_rows_scanned": 16000,
+  "ledger_composite_index_rows_scanned": 3,
+  "ledger_composite_vs_unindexed_reduction_pct": 99.98,
+  "non_leading_composite_rows_scanned": 7598,
+  "non_leading_caught": true
+}

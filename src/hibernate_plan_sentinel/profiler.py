@@ -364,12 +364,13 @@ def profile_operation(
 def run_lazy_account_ledger_load(conn: sqlite3.Connection) -> int:
     """Mirror Hibernate LAZY Account -> LedgerEntry -> Counterparty traversal.
 
-    Emits 1 query for ACTIVE accounts, plus 1 query per account to load its
-    POSTED ledger entries (1 + N_active statements).
+    Emits 1 query for Q1 ACTIVE accounts, plus 1 query per account to load its
+    POSTED ledger entries (1 + N_matched statements).
     """
     accounts = conn.execute(
         "SELECT account_id, customer_ref, currency_code, balance_cents "
-        "FROM accounts WHERE status = 'ACTIVE' ORDER BY account_id ASC"
+        "FROM accounts WHERE status = 'ACTIVE' AND opened_at < '2026-04-01T00:00:00Z' "
+        "ORDER BY opened_at ASC"
     ).fetchall()
     total_entries = 0
     for (account_id, _ref, _ccy, _bal) in accounts:
@@ -388,7 +389,8 @@ def run_lazy_account_ledger_load(conn: sqlite3.Connection) -> int:
 def run_join_fetch_account_ledger_load(conn: sqlite3.Connection) -> int:
     """Mirror Spring Data JPA JOIN FETCH Account -> LedgerEntry -> Counterparty.
 
-    Executes exactly 1 SQL statement regardless of account cardinality.
+    Executes exactly 1 SQL statement regardless of account cardinality, using
+    composite indexes on both accounts and ledger_entries.
     """
     rows = conn.execute(
         "SELECT a.account_id, a.customer_ref, e.entry_id, e.amount_cents, "
@@ -396,8 +398,9 @@ def run_join_fetch_account_ledger_load(conn: sqlite3.Connection) -> int:
         "FROM accounts a "
         "JOIN ledger_entries e ON e.account_id = a.account_id "
         "JOIN counterparties c ON c.counterparty_id = e.counterparty_id "
-        "WHERE a.status = 'ACTIVE' AND e.status = 'POSTED' "
-        "ORDER BY a.account_id ASC, e.posted_at DESC"
+        "WHERE a.status = 'ACTIVE' AND a.opened_at < '2026-04-01T00:00:00Z' "
+        "AND e.status = 'POSTED' "
+        "ORDER BY a.opened_at ASC, e.posted_at DESC"
     ).fetchall()
     return len(rows)
 

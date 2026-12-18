@@ -1,0 +1,35 @@
+{
+  "experiment": "exp4_clean_corpus_resolution_floor",
+  "clean_corpus_size": 40,
+  "measured_false_positives": 0,
+  "failed_query_names": [],
+  "resolution_floor_fraction": "1/40",
+  "resolution_floor_pct": 2.5,
+  "rule_of_three_95ci_upper_pct": 7.5,
+  "precision_at_1pct_prevalence_pct": 28.8,
+  "precision_at_2pct_prevalence_pct": 44.9,
+  "precision_at_5pct_prevalence_pct": 67.8,
+  "required_clean_queries_for_90pct_precision_at_2pct_prevalence": 441,
+  "prevalence_pricing": [
+    {
+      "defect_prevalence_pct": 1.0,
+      "worst_case_fpr_pct": 2.5,
+      "precision_at_floor_pct": 28.8
+    },
+    {
+      "defect_prevalence_pct": 2.0,
+      "worst_case_fpr_pct": 2.5,
+      "precision_at_floor_pct": 44.9
+    },
+    {
+      "defect_prevalence_pct": 5.0,
+      "worst_case_fpr_pct": 2.5,
+      "precision_at_floor_pct": 67.8
+    },
+    {
+      "defect_prevalence_pct": 10.0,
+      "worst_case_fpr_pct": 2.5,
+      "precision_at_floor_pct": 81.6
+    }
+  ]
+}

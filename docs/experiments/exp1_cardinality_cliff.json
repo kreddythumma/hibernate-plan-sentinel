@@ -1,0 +1,62 @@
+{
+  "experiment": "exp1_cardinality_cliff",
+  "seed": 20260417,
+  "unit_accounts": 5,
+  "prod_accounts": 2000,
+  "unit_lazy_statements": 6,
+  "unit_lazy_passed": true,
+  "prod_lazy_statements": 433,
+  "prod_join_fetch_statements": 1,
+  "prod_statement_amplification_ratio": 433.0,
+  "unit_unindexed_rows_scanned": 115,
+  "prod_unindexed_rows_scanned": 6916592,
+  "unindexed_scan_amplification_ratio": 60144.3,
+  "prod_join_fetch_indexed_passed": true,
+  "cardinality_curve": [
+    {
+      "accounts": 5,
+      "lazy_statements": 6,
+      "join_fetch_statements": 1,
+      "lazy_passed": true,
+      "join_fetch_passed": true,
+      "lazy_unindexed_rows_scanned": 230,
+      "join_fetch_indexed_rows_scanned": 72
+    },
+    {
+      "accounts": 25,
+      "lazy_statements": 22,
+      "join_fetch_statements": 1,
+      "lazy_passed": false,
+      "join_fetch_passed": true,
+      "lazy_unindexed_rows_scanned": 4330,
+      "join_fetch_indexed_rows_scanned": 294
+    },
+    {
+      "accounts": 100,
+      "lazy_statements": 73,
+      "join_fetch_statements": 1,
+      "lazy_passed": false,
+      "join_fetch_passed": true,
+      "lazy_unindexed_rows_scanned": 58060,
+      "join_fetch_indexed_rows_scanned": 999
+    },
+    {
+      "accounts": 500,
+      "lazy_statements": 145,
+      "join_fetch_statements": 1,
+      "lazy_passed": false,
+      "join_fetch_passed": true,
+      "lazy_unindexed_rows_scanned": 577364,
+      "join_fetch_indexed_rows_scanned": 1998
+    },
+    {
+      "accounts": 2000,
+      "lazy_statements": 433,
+      "join_fetch_statements": 1,
+      "lazy_passed": false,
+      "join_fetch_passed": true,
+      "lazy_unindexed_rows_scanned": 6916592,
+      "join_fetch_indexed_rows_scanned": 5994
+    }
+  ]
+}
